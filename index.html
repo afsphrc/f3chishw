@@ -1130,5 +1130,123 @@
       goToStep(1);
     });
   </script>
+<!-- A4 列印排版與完整顯示輸入內容修正 -->
+<style>
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* 隱藏不需要列印的按鈕與導覽列 */
+    nav, header button, .no-print, .step-nav, .toolbar,
+    button:not(.print-keep), [type="file"] {
+      display: none !important;
+    }
+
+    /* 展開所有步驟，讓整份工作本一次印出 */
+    .step-section, .tab-content, [data-step] {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      margin-bottom: 18px !important;
+    }
+
+    /* 防止表格與分鏡圖區塊被跨頁切斷 */
+    table, tr, .card, .storyboard-box, .scene-block {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* 強制顯示完整文字，消除捲軸截斷 */
+    .print-mirror-text {
+      display: block !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      border: 1px solid #888 !important;
+      padding: 6px 8px !important;
+      min-height: 2.5em;
+      background: #fafafa !important;
+      font-size: 10.5pt !important;
+      line-height: 1.5 !important;
+    }
+
+    .print-mirror-inline {
+      display: inline-block !important;
+      border-bottom: 1px solid #333 !important;
+      padding: 0 4px !important;
+      min-width: 60px;
+    }
+
+    /* 列印時隱藏原本會截斷文字的輸入框 */
+    textarea.has-mirror,
+    input[type="text"].has-mirror,
+    input[type="date"].has-mirror,
+    select.has-mirror {
+      display: none !important;
+    }
+
+    canvas {
+      max-width: 100% !important;
+      height: auto !important;
+      border: 1px solid #999 !important;
+    }
+  }
+
+  /* 平時在螢幕上隱藏列印替身文字 */
+  @media screen {
+    .print-mirror-text,
+    .print-mirror-inline {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    function prepareForPrint() {
+      // 清除舊的替身
+      document.querySelectorAll('.print-mirror-text, .print-mirror-inline').forEach(el => el.remove());
+
+      // 轉換所有 textarea（解決長文字被截斷問題）
+      document.querySelectorAll('textarea').forEach(ta => {
+        const div = document.createElement('div');
+        div.className = 'print-mirror-text';
+        div.textContent = ta.value || '（未填寫）';
+        ta.classList.add('has-mirror');
+        ta.parentNode.insertBefore(div, ta.nextSibling);
+      });
+
+      // 轉換單行文字框與下拉選單
+      document.querySelectorAll('input[type="text"], input[type="date"], select').forEach(inp => {
+        const span = document.createElement('span');
+        span.className = 'print-mirror-inline';
+        if (inp.tagName === 'SELECT') {
+          span.textContent = inp.options[inp.selectedIndex]?.text || '';
+        } else {
+          span.textContent = inp.value || '　　　　';
+        }
+        inp.classList.add('has-mirror');
+        inp.parentNode.insertBefore(span, inp.nextSibling);
+      });
+    }
+
+    function cleanupAfterPrint() {
+      document.querySelectorAll('.print-mirror-text, .print-mirror-inline').forEach(el => el.remove());
+      document.querySelectorAll('.has-mirror').forEach(el => el.classList.remove('has-mirror'));
+    }
+
+    window.addEventListener('beforeprint', prepareForPrint);
+    window.addEventListener('afterprint', cleanupAfterPrint);
+  })();
+</script>
 </body>
 </html>
