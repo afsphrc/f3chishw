@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中三歷史短片習作 (2026-2027) — 互動式網上工作本</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#f9f6f0',
+            paperDark: '#ece6da',
+            ink: '#1e3a34',
+            inkLight: '#2b524a',
+            cinnabar: '#a63429',
+            cinnabarLight: '#bf4337',
+            gold: '#b89758',
+            goldLight: '#d4b87d',
+            charcoal: '#2d2a26',
+            muted: '#6e685f',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f9f6f0;
+      color: #2d2a26;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .serif-title {
+      font-family: 'Noto Serif TC', serif;
+    }
+    .paper-card {
+      background: #ffffff;
+      border: 1px solid #e5dfd3;
+      box-shadow: 0 4px 20px rgba(30, 58, 52, 0.06);
+    }
+    .seal-badge {
+      border: 2px solid #a63429;
+      color: #a63429;
+      font-family: 'Noto Serif TC', serif;
+    }
+    .canvas-wrapper {
+      touch-action: none;
+      background-color: #ffffff;
+      background-image: linear-gradient(45deg, #f5f2eb 25%, transparent 25%),
+                        linear-gradient(-45deg, #f5f2eb 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #f5f2eb 75%),
+                        linear-gradient(-45deg, transparent 75%, #f5f2eb 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .step-section {
+        display: block !important;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+      }
+      .act-panel {
+        display: block !important;
+        margin-bottom: 18px;
+      }
+      textarea, input, select {
+        border: 1px solid #888 !important;
+        background: transparent !important;
+      }
+    }
+    .print-only {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部標題列與 7 步驟進度導覽 -->
+  <header class="no-print sticky top-0 z-40 bg-ink text-paper shadow-md border-b-2 border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="seal-badge bg-paper rounded px-2 py-0.5 text-xs font-bold tracking-widest select-none">
+          史・藝
+        </div>
+        <div>
+          <h1 class="serif-title text-lg sm:text-xl font-bold tracking-wide text-paper">
+            中三歷史短片習作 (2026-2027) 互動式網上工作本
+          </h1>
+          <p class="text-xs text-goldLight">中國歷史科 × 設計與科技科 跨科習作</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="saveStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-black/20 text-paper px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          已自動儲存
+        </span>
+        <button type="button" onclick="printWorkbook()" class="inline-flex items-center gap-1.5 bg-gold hover:bg-goldLight text-ink font-bold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/>
+          </svg>
+          匯出／列印 PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- 7 步驟頂部導覽列 -->
+    <div class="bg-[#162b26] border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+        <div id="topStepNav" class="flex gap-1.5 overflow-x-auto pb-1">
+          <button type="button" data-step-btn="1" onclick="goToStep(1)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gold text-ink">1. 小組與題目</button>
+          <button type="button" data-step-btn="2" onclick="goToStep(2)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10">2. 閱讀材料</button>
+          <button type="button" data-step-btn="3" onclick="goToStep(3)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10">3. AI 史料辨偽</button>
+          <button type="button" data-step-btn="4" onclick="goToStep(4)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10">4. 資料搜集指引</button>
+          <button type="button" data-step-btn="5" onclick="goToStep(5)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10">5. 擬訂初稿</button>
+          <button type="button" data-step-btn="6" onclick="goToStep(6)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10">6. 分鏡圖與分工</button>
+          <button type="button" data-step-btn="7" onclick="goToStep(7)" class="step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10">7. 書目與評分表</button>
+        </div>
+        <div class="w-full h-1 bg-white/15 rounded-full overflow-hidden mt-1.5">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-gold to-cinnabarLight rounded-full transition-all duration-300" style="width: 14.28%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 列印專用抬頭 -->
+  <div class="print-only text-center border-b-2 border-ink pb-3 mb-5 max-w-5xl mx-auto">
+    <h1 class="serif-title text-2xl font-bold text-ink">中三歷史短片習作 (2026-2027) 工作本</h1>
+    <p class="text-xs text-muted mt-1">中國歷史科 × 設計與科技科 跨科習作</p>
+  </div>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- ==================== 步驟 1：第一部份 ==================== -->
+    <section id="step-1" class="step-section paper-card rounded-2xl p-5 sm:p-8">
+      <div class="border-b border-paperDark pb-4 mb-6">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 1 / 7 · 第一部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">工作本指引、小組名單與題目設定</h2>
+        <p class="text-sm text-muted mt-1">短片製作以小組名義繳交，同學可分成 5–6 人一組。同組同學所選的題目必須一致，每位同學均需繳交此工作本。</p>
+      </div>
+
+      <!-- 成員名單 -->
+      <div class="mb-8">
+        <h3 class="serif-title text-lg font-bold text-ink mb-3 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-gold rounded-full"></span>小組成員名單
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div class="bg-paper rounded-xl p-3 border border-gold/50">
+            <div class="text-xs font-bold text-cinnabar mb-1.5">組長</div>
+            <div class="flex gap-2">
+              <input type="text" data-save="m_leader_name" placeholder="姓名" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm focus:border-ink focus:outline-none">
+              <input type="text" data-save="m_leader_no" placeholder="班號" class="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-center focus:border-ink focus:outline-none">
+            </div>
+          </div>
+          <div class="bg-paper rounded-xl p-3 border border-paperDark">
+            <div class="text-xs font-bold text-ink mb-1.5">組員 1</div>
+            <div class="flex gap-2">
+              <input type="text" data-save="m_1_name" placeholder="姓名" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm focus:border-ink focus:outline-none">
+              <input type="text" data-save="m_1_no" placeholder="班號" class="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-center focus:border-ink focus:outline-none">
+            </div>
+          </div>
+          <div class="bg-paper rounded-xl p-3 border border-paperDark">
+            <div class="text-xs font-bold text-ink mb-1.5">組員 2</div>
+            <div class="flex gap-2">
+              <input type="text" data-save="m_2_name" placeholder="姓名" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm focus:border-ink focus:outline-none">
+              <input type="text" data-save="m_2_no" placeholder="班號" class="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-center focus:border-ink focus:outline-none">
+            </div>
+          </div>
+          <div class="bg-paper rounded-xl p-3 border border-paperDark">
+            <div class="text-xs font-bold text-ink mb-1.5">組員 3</div>
+            <div class="flex gap-2">
+              <input type="text" data-save="m_3_name" placeholder="姓名" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm focus:border-ink focus:outline-none">
+              <input type="text" data-save="m_3_no" placeholder="班號" class="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-center focus:border-ink focus:outline-none">
+            </div>
+          </div>
+          <div class="bg-paper rounded-xl p-3 border border-paperDark">
+            <div class="text-xs font-bold text-ink mb-1.5">組員 4</div>
+            <div class="flex gap-2">
+              <input type="text" data-save="m_4_name" placeholder="姓名" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm focus:border-ink focus:outline-none">
+              <input type="text" data-save="m_4_no" placeholder="班號" class="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-center focus:border-ink focus:outline-none">
+            </div>
+          </div>
+          <div class="bg-paper rounded-xl p-3 border border-paperDark">
+            <div class="text-xs font-bold text-ink mb-1.5">組員 5</div>
+            <div class="flex gap-2">
+              <input type="text" data-save="m_5_name" placeholder="姓名" class="w-full rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-sm focus:border-ink focus:outline-none">
+              <input type="text" data-save="m_5_no" placeholder="班號" class="w-20 rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm text-center focus:border-ink focus:outline-none">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 工作本完成清單 -->
+      <div class="mb-8">
+        <h3 class="serif-title text-lg font-bold text-ink mb-3 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-cinnabar rounded-full"></span>工作本完成清單
+        </h3>
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">工作本部分</th>
+                <th class="px-4 py-2.5 font-semibold whitespace-nowrap">繳交日期</th>
+                <th class="px-4 py-2.5 font-semibold text-center whitespace-nowrap">完成 (✓)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr>
+                <td class="px-4 py-2.5">第一部份：歷史短片題目設定、資料搜集</td>
+                <td class="px-4 py-2.5 text-cinnabar font-semibold">8/1/2027</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_1" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5">第二部份：閱讀基礎知識及綜合知識</td>
+                <td class="px-4 py-2.5 text-muted">—</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_2" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5">第三部份：AI 輔助史料搜集與史學辨偽</td>
+                <td class="px-4 py-2.5 text-muted">—</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_3" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5">第四部份：資料搜集及整理子題目</td>
+                <td class="px-4 py-2.5 text-muted">—</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_4" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5">第五部份：擬訂短片製作初稿及訂立短片中的子題目</td>
+                <td class="px-4 py-2.5 text-muted">—</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_5" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5">第六部份：分鏡圖設計、分工及文字資料整理</td>
+                <td class="px-4 py-2.5 text-gold font-semibold">18/2/2027</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_6" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5">第七部份：參考書目及資料</td>
+                <td class="px-4 py-2.5 text-cinnabar font-semibold">8/1/2027</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_7" class="w-4 h-4 accent-ink"></td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2.5 font-semibold">短片制作（製成品）</td>
+                <td class="px-4 py-2.5 text-cinnabar font-bold">25/5/2027</td>
+                <td class="px-4 py-2.5 text-center"><input type="checkbox" data-save="chk_8" class="w-4 h-4 accent-ink"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 題目選擇 -->
+      <div>
+        <h3 class="serif-title text-lg font-bold text-ink mb-3 flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-ink rounded-full"></span>選擇短片題目（三選一）
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <label class="topic-card cursor-pointer rounded-xl border-2 border-paperDark bg-paper p-4 hover:border-gold transition block">
+            <div class="flex items-start gap-2.5">
+              <input type="radio" name="selectedTopic" value="topic1" onchange="selectTopic('topic1')" class="mt-1 w-4 h-4 accent-cinnabar">
+              <div>
+                <div class="text-xs font-bold text-cinnabar">題目 1</div>
+                <div class="serif-title font-bold text-ink mt-0.5">介紹中國古代女子服飾及其生活與地位</div>
+                <ul class="text-xs text-muted mt-2 space-y-1 list-disc list-inside">
+                  <li>可參考中一級中國歷史課本及網上資料</li>
+                  <li>可集中介紹一個朝代女性服飾的特點</li>
+                  <li>試從服飾的特點去探討當代女子的生活及地位</li>
+                </ul>
+              </div>
+            </div>
+          </label>
+
+          <label class="topic-card cursor-pointer rounded-xl border-2 border-paperDark bg-paper p-4 hover:border-gold transition block">
+            <div class="flex items-start gap-2.5">
+              <input type="radio" name="selectedTopic" value="topic2" onchange="selectTopic('topic2')" class="mt-1 w-4 h-4 accent-cinnabar">
+              <div>
+                <div class="text-xs font-bold text-cinnabar">題目 2</div>
+                <div class="serif-title font-bold text-ink mt-0.5">介紹其中一個中國四大發明</div>
+                <ul class="text-xs text-muted mt-2 space-y-1 list-disc list-inside">
+                  <li>可參考中一級中國歷史書課本及網上資料</li>
+                  <li>簡述中國四大發明</li>
+                  <li>詳細介紹其中一個四大發明的來源及功能</li>
+                </ul>
+              </div>
+            </div>
+          </label>
+
+          <label class="topic-card cursor-pointer rounded-xl border-2 border-paperDark bg-paper p-4 hover:border-gold transition block">
+            <div class="flex items-start gap-2.5">
+              <input type="radio" name="selectedTopic" value="topic3" onchange="selectTopic('topic3')" class="mt-1 w-4 h-4 accent-cinnabar">
+              <div>
+                <div class="text-xs font-bold text-cinnabar">題目 3</div>
+                <div class="serif-title font-bold text-ink mt-0.5">試從清明上河圖看北宋汴京城人民生活的方式</div>
+                <ul class="text-xs text-muted mt-2 space-y-1 list-disc list-inside">
+                  <li>可參考中二級中國歷史課本及網上資料</li>
+                  <li>可集中介紹清明上河圖裏其中一個部份</li>
+                  <li>可集中該部份中北宋人民的生活</li>
+                </ul>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 步驟 2：第二部份（純 HTML 原文） ==================== -->
+    <section id="step-2" class="step-section hidden paper-card rounded-2xl p-5 sm:p-8">
+      <div class="border-b border-paperDark pb-4 mb-5">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 2 / 7 · 第二部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">閱讀基礎知識及綜合知識</h2>
+        <p class="text-sm text-muted mt-1">請根據步驟 1 所選題目閱讀對應的完整原文，並完成下方的分析表格。</p>
+      </div>
+
+      <!-- 頁籤切換按鈕 -->
+      <div class="no-print flex flex-wrap gap-2 mb-6">
+        <button type="button" id="tab-topic1" onclick="showTopicPanel('topic1')" class="px-4 py-2 rounded-xl text-sm font-bold border-2 border-cinnabar bg-cinnabar text-white transition">題目 1：漢唐婦女衣容研究</button>
+        <button type="button" id="tab-topic2" onclick="showTopicPanel('topic2')" class="px-4 py-2 rounded-xl text-sm font-bold border-2 border-paperDark bg-white text-ink hover:border-gold transition">題目 2：中國四大發明</button>
+        <button type="button" id="tab-topic3" onclick="showTopicPanel('topic3')" class="px-4 py-2 rounded-xl text-sm font-bold border-2 border-paperDark bg-white text-ink hover:border-gold transition">題目 3：清明上河圖賞析</button>
+      </div>
+
+      <!-- 題目 1 原文與分析表 -->
+      <div id="panel-topic1" class="topic-panel space-y-6">
+        <div class="article-content bg-paper rounded-xl border border-paperDark p-5 text-sm leading-relaxed space-y-3 text-charcoal">
+          <h3 class="serif-title text-lg font-bold text-cinnabar">漢唐婦女衣容研究</h3>
+
+          <h4 class="serif-title text-base font-bold text-ink pt-2">一、漢</h4>
+          <p>歷經秦朝的嚴刑統治，漢高祖建國之初，提倡黃老思想，主張讓人民修身養性，一般制度沒有太多改變。冠服制度也是沿襲自秦朝，直到東漢明帝永平二年（西元五十九年），才有正式完整的規定。</p>
+
+          <p><strong>(一) 服裝</strong></p>
+          <p>1. 深衣制：漢代衣服原為衣、裳分離，上為衣，下為裳，後將衣與裳分開裁剪並在腰處縫合在一起，是為深衣。不論富貴貧賤，男女皆可以穿著。深衣之特性在於作工精細，可為吉服;而其上未經繡繪，故復可用於喪服之變服及凶事未成服之替也。可見深衣之重要性與便易性，作為吉服和喪服皆可以。根據衣裾的差別，分為「曲裾深衣」和「直裾深衣」。</p>
+          <p class="pl-4">i ) 曲裾深衣：子曰：「微管仲，吾其被髮左衽矣。」由此可見古人穿衣乃是衣之右衽，曲裾深衣也是一樣的，特別的是衣襟接續作角形之布，穿時繞到身後，並在身上纏繞數圈。曲裾乃是於衣之右衽，續之以割作角形之布，只之成為彎曲狀，及鄭玄所言「續衽鉤邊」也。主要出現在西漢早期，由於古代褲子發展尚不完全，褲子無襠，必須續衽鉤邊才不會使褲子露出來。漢代女子的曲裾通身狹窄，能夠展現女子婀娜多姿的身形以及漢代以瘦為美的價值觀，衣襬呈喇叭狀，長可觸地，走路時不會露出鞋子。</p>
+          <p class="pl-4">ii ) 直裾深衣：曲裾和直裾最大也明顯地的差距在於直裾並無「續衽鉤邊」，前襟之後是垂直向下的。隨著褲子發展逐漸完善，出現了襠後，不再需要曲裾繁瑣的篇幅，後來曲裾只有身分地位高者才會穿著。後來，曲裾便漸漸淡出歷史的舞台。</p>
+          <p>2. 裙：裙是從漢代才出現的字。時間上，裳較早於裙；形制上，裙是將裳的前後兩衣片連綴起來所形成的。《太平御覽》引《西河記》：「西河無蠶桑，婦女著碧纈裙，加細布裳。」由此可以判斷，裙和裳曾經一度並行，而且裙穿在裡面裳穿在外。後來，裳很快便被裙取代。上襦（短衣）下裙也為漢代女子常見的一種穿著，樂府詩中就有諸多描述。</p>
+
+          <p><strong>(二) 髮飾：</strong></p>
+          <p>1. 步搖：為婦女重要髮飾之一。「步搖，上垂朱，步則搖也。」以金銀絲編為花枝的形狀，上頭綴有珠寶花飾，並另垂以五彩珠玉，走路時隨步伐搖動，故曰步搖。步搖到了唐朝特別盛行，唐詩裡有很多描述，試看「妝成渾欲認前朝，金鳳雙釵逐步搖。」及「雲鬢花顏金步搖。」，當中都可見到步搖的行蹤。</p>
+          <p>2. 巾幗：是古代婦女用來覆髮的一種假髻，以金屬作為框架，外面錶上黑色絲帛，使用時直接戴在頭上，並在左右各插上一支長簪，以便和髮髻固定。「孔明乃取巾幗并婦人縞素之服，盛於大盒之內，修書一封，遣人送至魏寨。」後來巾幗就借代為婦女。</p>
+
+          <p><strong>(三) 妝容審美：</strong>漢代以皮膚白、髮量豐厚且潤澤如雲為美。</p>
+          <p>1. 眉：古人以黛畫眉，由來已久。《釋名》中有提及，畫眉前會先將眉毛剃掉，再重新畫之。漢代以長眉為尚，流行「愁眉」（細而曲折），及「遠山眉」（細長而淡如朦朧遠山）。</p>
+          <p>2. 粉：所謂「一白遮三醜」，這樣的想法古今並無不同。在當時，對膚白的重視可不限於女性，男性也會在面部傅粉。</p>
+          <p>3. 胭脂：以焉支山得名，「焉支」是音譯，或曰「燕支」、「閼氏」等，用紅藍花所製成，通常是胭粉並用。</p>
+          <p>4. 唇脂：丹砂混合油脂製成，可以使唇紅且亮。</p>
+
+          <h4 class="serif-title text-base font-bold text-ink pt-4 border-t border-paperDark">二、唐</h4>
+          <p>唐代服飾因為繁榮的貿易和各族的往來，在前朝的繼承下融合少數民族的特色，而盛唐時期更是造就袒露、女著男裝、環肥等獨特開放的審美觀，此時婦女的服裝注重華貴大氣，顯示當時的民風已開始從簡樸轉為奢侈華麗。安史之亂結束後，唐人開始排斥外族，胡風漸淡改為崇尚復古，婦女禮服多莊重、嚴肅，常服則爭奇鬥艷，至晚唐貴族服飾已奢糜至極，唐朝多次下令禁絕都未能改善，但卻逐漸流行纖細、細膩的裝扮。</p>
+          <p>簡單而言，唐朝婦女服飾轉變多樣，「時世裝」的流行改變快速，這和當時的社會現象有著密不可分的關係。</p>
+
+          <p><strong>(一) 服飾</strong></p>
+          <p>1. 儒裙：為唐代婦女主要所穿的常服，唐代主要流行高腰襦裙、齊胸襦裙。</p>
+          <p>2. 間裙：為兩種或兩種以上的布拼製而成，每一塊布稱為「破」或「幅」，在盛唐時，貴族的一件裙子甚至已經超過十三幅。</p>
+          <p>3. 訶子裙：在晚唐時期流行，樣式主要有兩種說法，一種是認為訶子連裙為一件式，另一種則是認為為訶子與裙分開為兩件式，而從逢鄰女一詩中「日高鄰女笑相逢，慢束羅裙半露胸。」表示出普通的鄰家女孩也穿著訶子裙，不難看出當時這種裝扮的盛行。</p>
+          <p class="pl-4">i) 披帛：在唐朝廣泛流行，為薄紗製成的長巾。</p>
+          <p class="pl-4">ii) 大袖衫：為中晚唐時流行，多於貴重場合穿著，通常和訶子裙搭配。</p>
+          <p class="pl-4">iii) 半臂(半袖)：「一般為短袖、對襟，衣長與腰齊，並在胸前结帶，樣式還有套衫式的，穿时由頭套穿。」因深受胡風影響而剪裁偏貼身，「至天寶初，婦女皆『好為胡服、胡帽。』」可以說明當時胡風的流行，同時，襦裙也是當時婦女喜穿的常服，而值得一提的事，女扮男裝是從唐初就有的流行，從唐代著武官服的太平公主至唐玄宗時，著男裝已是一種流行。</p>
+          <p>而隨著工商業快速發達，「唐高宗曾經下詔：……花間裙衣等，靡費既廣，並害女工。天後，我之匹敵，常著七破間裙，豈不知更有靡麗服飾，務遵節儉也。」從這裡可以看出間裙的作工逐漸越加繁複，甚至需要一國的皇帝下令禁絕，而這不過是唐代建國後不到七十年的時光。</p>
+          <p>安史之亂後，原本的胡服不再流行，轉而出現「回鶻裝」，這種胡風服飾，至此時期女子的常服開始流行爭奇、艷麗，禮服卻盛行復古，中晚期甚至盛行以訶子裙搭配大袖衫及批帛這種彰顯雍容華貴的裝扮。</p>
+          <p>從婦女服飾可以看出當時的社會情形，而從婦女胡服的流行盛況更可以體現出當時和外族的交融、貿易的繁盛。</p>
+
+          <p><strong>(二) 妝容：</strong>「唐婦女化妝順序為敷鉛粉、抹胭脂、塗額黃、畫眉黛、點口脂、描面靨、貼花鈿。」這段文字主要在說明唐婦女化妝時的順序，各版本所寫內容有些微差異，但大致相同，都少不了這七個步驟，可以看出當時女子化妝的繁複和慎重。</p>
+          <p>值得一提的是，從中唐時白居易的《時世妝》就是個著名的例子：「時世流行無遠近，腮不施朱面無粉。烏膏註唇唇似泥，雙眉畫作八字低。妍媸黑白失本態，妝成盡似含悲啼。」可知當時社會的風氣會影響到唐代婦女的妝容模樣，從此詩可以看出當時的女子喜好畫黑唇、黑眉，甚至連粉都不施，還將雙眉畫低就像是個八字，這時她們的打扮因為經過戰亂洗禮而逐漸將混亂、哀傷的情緒表現在妝容上。</p>
+
+          <p><strong>(三) 冪羅、惟帽：</strong>冪羅原本為男女遠行外出時穿著，並只在西域貴族中所流行，但在初唐時已是婦女才能穿著，而後因惟帽的興起，逐漸不被使用。「永徽後，乃用帷帽，施裙及頸，頗為淺露。至神龍末，幕霹始絕。」，古代婦女的社會地位低落，尤其在戰亂後那段期間，唐代的婦女從原本的冪羅到惟帽最後甚至不需要遮面的東西，這一連串的變化顯示出婦女地位的提升。</p>
+          <p>漢代的服裝距離現今已經非常遙遠，卻對中國歷代服飾產生深遠的影響，它是衣服發展完備確立的時代，像是上襦下裙、及褲子發展的完善，都是在這個時期陸續完成的。性別方面，雖然女子地位較低下，但在漢代婦女服裝上卻未顯著的顯現出來，甚至往往是男女同制的情形，這一現象實為有趣。</p>
+          <p>女為悅己者容，漢代在妝容審美方面就已經和現在有許多相似，可見所謂「一白遮三醜」的審美觀，和古代並未完全脫離干係，甚至是一脈相承的。</p>
+          <p>唐代的服飾隨著時間和社會的推進而有著不同，因為和外族的交流繁盛，所以可以明顯看到唐初受到胡風的影響甚深，有著男裝和胡服的流行，如冪羅、惟帽這種表現出女性不自由的服裝逐漸廢除，顯示唐朝婦女的地位相較前朝高。至盛唐時絲織品發達，製作衣服主要的材料便為絲綢和棉，唐代晚期，布料的製作越輕薄越好，也就發展出如披帛、大袖衫等服飾，甚至流行起訶子裙這種獨特的服裝，此時的審美觀偏好雍容華貴、彰顯貴氣的模樣，和初唐時，偏好胡風的簡潔線條有著極大的不同。</p>
+          <p>唐代主要流行的顏色為紅、紫、黃、綠，其中以紅色最受流行，但著名的楊貴妃卻喜黃裙，在安史之亂後，有「義髻拋河裏，黃裙逐水流。」該句畫是在描繪楊貴妃之死，也透露出楊貴妃對黃裙的喜好，安史之亂後胡風漸衰，胡服轉為流行回鶻裝，此後便開始流行畫黑唇、八字眉的哀妝，盡顯當時社會的亂象，相對於貴族婦女流行服飾卻備加奢華，產生鮮明的對比。</p>
+          <p class="text-xs text-muted pt-2 border-t border-paperDark">資料來源：方楚媛、林楚琇：&lt;漢唐婦女衣容研究&gt;</p>
+        </div>
+
+        <!-- 題目 1 表格 -->
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper">
+              <tr><th colspan="2" class="px-4 py-2.5">漢代婦女衣容特點</th></tr>
+            </thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr><td class="px-4 py-2 font-medium w-44 bg-paper">服飾 1. 深衣制</td><td class="p-2"><input type="text" data-save="t1_han_shenyi" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">服飾 2. 曲裾深衣</td><td class="p-2"><input type="text" data-save="t1_han_quju" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">服飾 3. 直裾深衣</td><td class="p-2"><input type="text" data-save="t1_han_zhiju" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">服飾 4. 裙</td><td class="p-2"><input type="text" data-save="t1_han_qun" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">髮飾 1. 步搖</td><td class="p-2"><input type="text" data-save="t1_han_buyao" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">髮飾 2. 巾幗</td><td class="p-2"><input type="text" data-save="t1_han_jinguo" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">妝容：眉</td><td class="p-2"><input type="text" data-save="t1_han_brow" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">妝容：粉</td><td class="p-2"><input type="text" data-save="t1_han_powder" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">妝容：唇脂</td><td class="p-2"><input type="text" data-save="t1_han_lip" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">妝容：胭脂</td><td class="p-2"><input type="text" data-save="t1_han_rouge" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper">
+              <tr><th colspan="2" class="px-4 py-2.5">唐代婦女衣容特點</th></tr>
+            </thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr><td class="px-4 py-2 font-medium w-44 bg-paper">服飾 1. 儒裙</td><td class="p-2"><input type="text" data-save="t1_tang_ruqun" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">服飾 2. 間裙</td><td class="p-2"><input type="text" data-save="t1_tang_jianqun" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">服飾 3. 訶子裙</td><td class="p-2"><input type="text" data-save="t1_tang_heziqun" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">《時世妝》— 眉</td><td class="p-2"><input type="text" data-save="t1_tang_brow" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">《時世妝》— 唇</td><td class="p-2"><input type="text" data-save="t1_tang_lip" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">《時世妝》— 腮</td><td class="p-2"><input type="text" data-save="t1_tang_cheek" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 題目 2 原文與填空表 -->
+      <div id="panel-topic2" class="topic-panel hidden space-y-6">
+        <div class="article-content bg-paper rounded-xl border border-paperDark p-5 text-sm leading-relaxed space-y-3 text-charcoal">
+          <h3 class="serif-title text-lg font-bold text-cinnabar">中國四大發明</h3>
+          <p>造紙術、印刷術、指南針與火藥，合稱為中國古代「四大發明」。</p>
+          <h4 class="serif-title font-bold text-ink pt-2">造紙術</h4>
+          <p>相傳紙是由東漢時宦官蔡倫發明的。蔡倫在日常生活中注意到一個問題：人們書寫的材料中，竹簡木片太笨重了，而絲帛又太昂貴了。他決心要革新造紙原料和技術。有工匠建議：「麻的纖維很適用，破布和舊魚網都是麻織成的，很容易找到。」蔡倫補充說：「我們也可以用樹皮造紙。」他們首先切碎樹皮、麻繩、破布等材料，放在水中浸成漿狀物，然後把它放在細竹簾子上攤成薄片：風乾後，留在細竹簾子上的薄片纖維就成為紙。這種紙潔白、細膩，寫起字來又便捷又好看，很受讀書人歡迎。因蔡倫受封為龍亭侯，故人們稱這種紙為「蔡侯紙」。後來，中國的造紙技術傳到越南、朝鮮、日本、阿拉伯以至歐洲，對人類文化的傳播起了很大的推動作用。</p>
+          <h4 class="serif-title font-bold text-ink pt-2">印刷術</h4>
+          <p>印刷術是中國的另一項偉大發明。中國人相繼發明了雕版印刷和活字印刷兩種技術。所謂雕版印刷，就是把稿本抄寫在半透明的紙上，再把紙反過來貼在比較堅實的木板上，雕刻出凸起的反字，這雕刻而成的木板就成了「雕版」。接著把墨塗在它的線條上，然後鋪上紙，便可以印出白底黑字的印刷品來了。不過，雕刻一套書版，往往要花上幾年時間，而且需要大量木材。</p>
+          <p>北宋中葉，善於動腦筋的畢昇發明了活字印刷。他用膠泥刻成單字，用火燒硬，造成字粒。排版時，把這些字粒按照一定的次序排在平面鐵板之上，再用平板一壓，冷卻後，活字黏牢了，便可以進行印刷。印好後，再將活字放回原來的木格裏，還可以再用。這比雕版印刷方便快捷，可大大節約人力和物力。印刷術對人類文明發展作出巨大的貢獻，曾被一些西方學者譽為「世界文明之母」。</p>
+          <h4 class="serif-title font-bold text-ink pt-2">指南針</h4>
+          <p>指南針也是中國古代四大發明之一。</p>
+          <p>指南針是一種利用磁鐵在地球磁場中的南北指極性而製成的指向器。相傳黃帝發明指南車，指南車上裝有一個木人，無論車子轉到哪個方向，木人的手指永遠朝向南方。這可說是中國人最早使用的方向儀。戰國時代，出現了利用磁石製成的司南。司南意即「指南」。及至宋代，人們運用司南的原理，先是製成了指南魚，用一塊魚形的磁性鐵片，放在水中，讓它自由浮動，靜止時，魚頭便會朝向南方；繼而出現了今天我們所說的指南針，其製造方法是用細小尖狀物支撐人造磁針。指南針有多方面的用途，尤其是應用於航海定方位，成為了全天候的導航儀器。南宋時，開始把磁針與分方位的裝置合成一個整體，是為羅盤。宋代以後，由於海舶使用羅盤導航，航線因而得以大大拓展。</p>
+          <h4 class="serif-title font-bold text-ink pt-2">火藥</h4>
+          <p>火藥是中國古代另一項重要的發明。它是東漢時道士在煉丹過程中偶然發現的。隋唐之際，藥物學家、煉丹家孫思邈在煉丹過程中漸漸發展至以硝、硫、碳合成的黑火藥。宋元時期，火藥大量應用於軍事方面，出現了各式各樣的火藥武器，如火炮、火箭、突火鎗等。13世紀後期，歐洲人從阿拉伯文的書籍中獲得了中國的火藥知識，這對歐洲日後的軍事發展影響很大。「四大發明」反映了中華民族的創造智慧，是中國人的驕傲，對推動世界文明的進展居功至偉。</p>
+          <p class="text-xs text-muted pt-2 border-t border-paperDark">資料來源：http://www.eduhk.hk</p>
+        </div>
+
+        <!-- 題目 2 填空表 -->
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper"><tr><th colspan="2" class="px-4 py-2.5">造紙術・印刷術・火藥・指南針 填空表</th></tr></thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr><td class="px-4 py-2 font-medium w-44 bg-paper">造紙術：早期材料</td><td class="p-2"><input type="text" data-save="t2_p1" placeholder="竹簡木片、絲帛..." class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">造紙術：發明過程</td><td class="p-2"><input type="text" data-save="t2_p2" placeholder="東漢宦官、原料、名稱..." class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">造紙術：影響</td><td class="p-2"><input type="text" data-save="t2_p3" placeholder="傳播地區與影響..." class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">印刷術：雕版印刷</td><td class="p-2"><input type="text" data-save="t2_pr1" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">印刷術：活字印刷</td><td class="p-2"><input type="text" data-save="t2_pr2" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">印刷術：影響</td><td class="p-2"><input type="text" data-save="t2_pr3" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">火藥：起源</td><td class="p-2"><input type="text" data-save="t2_g1" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">火藥：發展</td><td class="p-2"><input type="text" data-save="t2_g2" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">火藥：影響</td><td class="p-2"><input type="text" data-save="t2_g3" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">指南針：早期形式</td><td class="p-2"><input type="text" data-save="t2_c1" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">指南針：應用於航海</td><td class="p-2"><input type="text" data-save="t2_c2" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 font-medium bg-paper">指南針：影響</td><td class="p-2"><input type="text" data-save="t2_c3" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 題目 3 原文與分類表 -->
+      <div id="panel-topic3" class="topic-panel hidden space-y-6">
+        <div class="article-content bg-paper rounded-xl border border-paperDark p-5 text-sm leading-relaxed space-y-3 text-charcoal">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="serif-title text-lg font-bold text-cinnabar">京華勝概─院藏清明上河圖賞析(節錄)</h3>
+            <span class="text-xs text-muted">童文娥</span>
+          </div>
+          <p>〈清明上河圖〉相傳是北宋（960-1127）末年名家張擇端，以都城汴梁（今河南開封）的市容街景為題而繪製的作品，畫中車水馬龍、市聲鼎沸，再現北宋末崇尚安逸、豪奢享樂的生活。宋張擇端〈清明上河圖〉對偏安江南的南宋（1127-1279）人而言，是盛世榮光的記憶，因憧憬而感動，更成為畫壇流行的題材。</p>
+          <p>傳世〈清明上河圖〉在內容的架構、段落的安排，大致以張擇端所畫之〈清明上河圖〉及南宋孟元老《東京夢華錄》為文本，不管是店鋪陳設、橋樑的位置，房舍亭閣的安排，或多或少相互應合，畫家再將自身所處的時代特色、風俗習慣，或明示或暗喻，描寫入畫。</p>
+          <p>綜合而言，在構圖上大致有二個系統，其一分三大段落，有鄉野風光、虹橋市集及城市風貌，另一系統則以明本及清本為主，在主要的段落之外，加入了金明池景致。而院藏這三件作品，恰恰是這二個系統詮譯</p>
+          <p>……此作分為幾個段落，郊野風光、虹橋市集、城市風貌，在天津之橋作總結，……</p>
+          <p>鄉野風光畫面起始綠柳桃花夾岸，雁鴨悠游於池塘，童僕攜琴伴著文士過橋，河畔樹下漁人將捕獲的魚一隻隻裝入魚簍中。橋的另一頭則是牧童吹笛混雜鴨鳴，在恬靜閒適氛圍中，流露生機勃勃的氣息。中段增添了熱鬧的迎親隊伍，婦女、孩童尋著樂聲出門觀看，屋舍外農人耕田。</p>
+          <p>河面幾艘船正要收起帆，正為進城準備，沿路人們或走路或騎乘各式交通工具，往城內而行，其中最吸睛的莫過於一位婦女帶著小孩與行李，坐在無輪也無廂的板上，由三人拖曳而行，這是其他版本沒有出現的交通工具，板輿原是由人抬的代步工具，只又稱步輿，以拖行的方式極為罕見。</p>
+          <p>華麗登場的是一艘官舫，順流出城，官舫雕欄以硃砂勾染，極為華美，除「迴避」、「肅靜」的執事牌外，簷上有「奎章閣學」、「參知政事」、「欽差京東轉運使兼領花石岡」、「江淮鹽運」等牌，船屋內官員閱卷，前有兵士，後有家眷，排場講究。細考之「奎章閣學」是元代掌管進呈經史書籍，考校歷史的官制，「參知政事」等同宰相，「江淮鹽運」、「兌課」職掌漕運、官鹽等，皆毫無關係。「欽差京東轉運使兼領花石岡」又與宋徽宗（1082-1135）對珍奇文物搜刮之運輸團隊有相關，將這些官制同列於官船之上，雖非憑空想像，但背離常規體制，張冠李戴之謬誤。</p>
+          <p>河的對岸則是蔬果、布料集散地，如「諸路各色時新花果蔬鮮美品行」、「薑行」、「老行葛夏生熟布妙線木綿行」、「柴炭行」。寫「收買」，「早晚時價不同，目下一言為定」的招牌。屋內推放一簍簍的花材，是批發市場。市招一目瞭然，幾乎涵蓋了食衣住行。其中一家老藥房，「九世嚴家大方脈藥堂」，屋內掛著兩行牌額，「按東垣而醫雜症，分表裏以治傷寒」，及「國手」二字，東垣（1180-1251）為金代名醫，由此可見，畫中事物合於記載，皆有所考。</p>
+          <p>虹橋市集虹橋是〈清明上河圖〉最重要圖式語彙及代表地標，每件作品莫不挖空心思，描繪虹橋建築、商店及往來人群，堆疊出富庶景象。此作虹橋以白石砌成單拱石橋，橋上欄杆在宋代又稱勾闌，其形制是仿宋代尋杖欄杆，仔細勾勒尋杖（橫木欄板）、望柱（主柱）、華板、地栿等構件。望柱頭飾以螭首，欄板與欄板之間雕飾雲狀花紋的斗栱。欄板以硃砂塗染，螭首以描金勾勒其形，雲栱則染石綠，華板則以墨色勾出方形紋飾，視覺華美又極富通透性，是畫家對虹橋的想像與詮釋。</p>
+          <p>虹橋兩側運用竹編或木編方式搭起各式小舖、商店，極具規模也規劃整齊，以長布帘為市招，顏色多樣，有「廣南各鎮雜貨」、「金銀珠玉翡翠首飾花朵」、「西洋南洋各色珍奇貨」、「蘭州絨」、「山西毧淡」「花色繡線絨絲」、「五綵盤絲金絡」、「零剪綾羅」，涵蓋了各地南北貨，甚至有西洋南洋珍寶。其中關於清明節風物為「時興雪柳子推燕子」，兼顧節令習俗等細節。</p>
+          <p>城市風貌古代都城大都有城牆，且位於交通要道，是防禦的設施，由牆體、垛口、城樓、角樓、城門，此作有三座城門口，其中之一為水道，城樓是黑瓦重檐歇山頂形式，繁複的斗栱以石綠染出，紅漆木柱、門廊，華美壯麗。又以俯視角度，在城門內側畫出瓮城近乎菱形的空間，與人物曲折繞行穿越城門的情景，是所有〈清明上河圖〉繪製的牆城建築中，最具特色的結構。契合《東京夢華錄》對東都外城的記載：東都外城，方圓四十餘里。城濠曰護龍河，濶十餘丈，濠之內外，皆植楊，粉牆朱戶，禁人往來。城門皆瓮城三層，屈曲開門，唯南薰門、新鄭門、新宋門、封丘門皆直門兩重，蓋此系四正門，皆留御路故也。</p>
+          <p>進城後又是另一種不同的風景，先是一組豪華建築群，有寫著「世卿」的牌坊，其他有樓閣、園林、涼亭、游廊等，包含了「會仙酒館」、「李師師瓦肆」等酒樓。</p>
+          <p>畫在天津之橋嘎然而止。</p>
+          <p>橋上遊人如織，牌樓下，軍隊整軍待發。在人物的刻畫及景物上與《御定佩文齋書畫譜》〈題張擇端清上河圖詩〉若合符節：天津橋下水粼粼，外盤舟夾畫輪，想見汴京全盛日，春游多少太平人。然在《東京夢華錄》的著錄中，通過汴河的橋樑中，並沒有天津橋，卻有通津橋。天津橋位於洛陽，建于隋，廢於元，應是臨寫畫家筆誤。</p>
+        </div>
+
+        <!-- 題目 3 分類表 -->
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper"><tr><th class="px-4 py-2.5 w-28">地點</th><th class="px-4 py-2.5 w-32">人物 / 景物</th><th class="px-4 py-2.5">生活面面觀（鄉野風光）</th></tr></thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr><td class="px-4 py-2 bg-paper">池塘</td><td class="px-4 py-2">童僕 / 牧童 / 婦女 / 漁人 / 農人</td><td class="p-2"><input type="text" data-save="t3_r1" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 bg-paper">河面</td><td class="px-4 py-2">官員 / 兵士</td><td class="p-2"><input type="text" data-save="t3_r2" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 bg-paper">河的對岸</td><td class="px-4 py-2">商人 / 醫師(國手) / 西洋南洋珍寶</td><td class="p-2"><input type="text" data-save="t3_r3" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper"><tr><th class="px-4 py-2.5 w-28">地點</th><th class="px-4 py-2.5 w-32">建築 / 人物</th><th class="px-4 py-2.5">生活面面觀（城市風貌）</th></tr></thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr><td class="px-4 py-2 bg-paper">都城</td><td class="px-4 py-2">城門 / 城樓</td><td class="p-2"><input type="text" data-save="t3_c1" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 bg-paper">城內</td><td class="px-4 py-2">豪華建築群</td><td class="p-2"><input type="text" data-save="t3_c2" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+              <tr><td class="px-4 py-2 bg-paper">橋上</td><td class="px-4 py-2">軍隊 / 遊人</td><td class="p-2"><input type="text" data-save="t3_c3" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 步驟 3：第三部份 ==================== -->
+    <section id="step-3" class="step-section hidden paper-card rounded-2xl p-5 sm:p-8">
+      <div class="border-b border-paperDark pb-4 mb-6">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 3 / 7 · 第三部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">AI 輔助史料搜集與史學辨偽</h2>
+        <p class="text-sm text-muted mt-1">請運用至少兩種不同的 AI 工具（如 Gemini、DeepSeek、Perplexity 等）搜尋相關史實，並與權威史料比對。</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-paperDark mb-6">
+        <table class="w-full text-sm text-left min-w-[720px]">
+          <thead class="bg-ink text-paper">
+            <tr>
+              <th class="px-3 py-2.5 w-32">項目</th>
+              <th class="px-3 py-2.5">AI 工具 1</th>
+              <th class="px-3 py-2.5">AI 工具 2</th>
+              <th class="px-3 py-2.5 bg-inkLight">權威史料（核實基準）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-paperDark bg-white">
+            <tr>
+              <td class="px-3 py-2 font-semibold bg-paper">工具名稱</td>
+              <td class="p-2"><input type="text" data-save="ai1_name" placeholder="例：Gemini" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></td>
+              <td class="p-2"><input type="text" data-save="ai2_name" placeholder="例：Perplexity" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></td>
+              <td class="p-2 bg-paper/40"><input type="text" data-save="auth_name" placeholder="教科書／故宮官網" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2 font-semibold bg-paper">輸入指令<br>(Prompt)</td>
+              <td class="p-2"><textarea rows="3" data-save="ai1_prompt" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></textarea></td>
+              <td class="p-2"><textarea rows="3" data-save="ai2_prompt" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></textarea></td>
+              <td class="p-2 bg-paper/40"><textarea rows="3" data-save="auth_prompt" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></textarea></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2 font-semibold bg-paper">內容整理</td>
+              <td class="p-2"><textarea rows="4" data-save="ai1_content" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></textarea></td>
+              <td class="p-2"><textarea rows="4" data-save="ai2_content" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></textarea></td>
+              <td class="p-2 bg-paper/40"><textarea rows="4" data-save="auth_content" class="w-full border border-gray-300 rounded-lg px-2.5 py-1.5"></textarea></td>
+            </tr>
+            <tr>
+              <td class="px-3 py-2 font-semibold bg-paper">可信度評分<br>&amp; 採用決定</td>
+              <td class="p-2 space-y-2 text-xs">
+                <div class="flex justify-between items-center"><span>可信度評分(1–5)：</span><select data-save="ai1_score" class="border rounded px-2 py-1"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+                <div class="flex gap-2">
+                  <label><input type="radio" name="ai1_dec" value="選擇" data-save="ai1_dec"> 選擇</label>
+                  <label><input type="radio" name="ai1_dec" value="選擇部分" data-save="ai1_dec"> 選擇部分</label>
+                  <label><input type="radio" name="ai1_dec" value="不選擇" data-save="ai1_dec"> 不選擇</label>
+                </div>
+                <textarea rows="2" data-save="ai1_reason" placeholder="原因..." class="w-full border border-gray-300 rounded-lg px-2 py-1"></textarea>
+              </td>
+              <td class="p-2 space-y-2 text-xs">
+                <div class="flex justify-between items-center"><span>可信度評分(1–5)：</span><select data-save="ai2_score" class="border rounded px-2 py-1"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+                <div class="flex gap-2">
+                  <label><input type="radio" name="ai2_dec" value="選擇" data-save="ai2_dec"> 選擇</label>
+                  <label><input type="radio" name="ai2_dec" value="選擇部分" data-save="ai2_dec"> 選擇部分</label>
+                  <label><input type="radio" name="ai2_dec" value="不選擇" data-save="ai2_dec"> 不選擇</label>
+                </div>
+                <textarea rows="2" data-save="ai2_reason" placeholder="原因..." class="w-full border border-gray-300 rounded-lg px-2 py-1"></textarea>
+              </td>
+              <td class="p-2 bg-paper/40 text-center text-xs text-muted align-middle">核實基準</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-paper rounded-xl p-4 border border-paperDark">
+          <label class="block text-sm font-semibold text-ink mb-2">1. 對比兩個 AI 工具所生成的歷史內容，兩者在史實上出現了什麼差異？當中哪一項與權威史料有所出入（如「AI 幻覺」）？請舉出一個具體例子。</label>
+          <textarea rows="3" data-save="ai_q1" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="bg-paper rounded-xl p-4 border border-paperDark">
+          <label class="block text-sm font-semibold text-ink mb-2">2. 你們最終採納了哪一份（或哪一部分）資料作為短片的依據？請列出篩選史料時的三項衡量原則並解釋原因。</label>
+          <textarea rows="3" data-save="ai_q2" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="bg-paper rounded-xl p-4 border border-paperDark">
+          <label class="block text-sm font-semibold text-ink mb-2">3. 為何兩個 AI 工具的可信度會出現高低之分？你們如何透過一手史料或權威文博機構藏品進行查證，以確保短片內容符合歷史事實？</label>
+          <textarea rows="3" data-save="ai_q3" class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-sm"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 步驟 4：第四部份 ==================== -->
+    <section id="step-4" class="step-section hidden paper-card rounded-2xl p-5 sm:p-8">
+      <div class="border-b border-paperDark pb-4 mb-6">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 4 / 7 · 第四部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">資料搜集及整理指引</h2>
+      </div>
+      <ul class="space-y-3 text-sm leading-relaxed text-charcoal bg-paper rounded-xl p-5 border border-paperDark list-disc list-inside">
+        <li>除參考工作本各題基礎文章外，必須到<strong>學校圖書館／公共圖書館</strong>借閱相關書籍，或上網尋找可靠資料（電子書、線上期刊、網絡文章）。</li>
+        <li>同學必須<strong>保留所有資料出處</strong>，以便於短片尾段及第七部份參考書目展示。</li>
+        <li>就所選題目訂立數個「子題目」，從不同角度反映歷史人物、文物或文化，並了解各子題目對主題的作用或影響。</li>
+        <li>文字報告：每幕小題（共四幕）須<strong>不少於 100 字</strong>簡介內容，並交代與中國文化相關的理念。</li>
+        <li>設計圖及文字報告必須<strong>符合中國歷史元素</strong>，內容正面恰當，發揚中國傳統文化精神。</li>
+        <li>文字報告必須使用<strong>書面語</strong>，不可使用不當用語。每組同學所選題目及短片內容必須相同。</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 步驟 5：第五部份 ==================== -->
+    <section id="step-5" class="step-section hidden paper-card rounded-2xl p-5 sm:p-8">
+      <div class="border-b border-paperDark pb-4 mb-6">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 5 / 7 · 第五部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">擬訂短片製作初稿及四幕子題目</h2>
+      </div>
+
+      <div class="bg-ink/5 rounded-xl p-4 border border-ink/15 mb-6 text-xs">
+        <div class="font-bold text-ink mb-2">例子：真假皇帝 —— 魏忠賢</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <div class="bg-white p-2.5 rounded-lg border border-paperDark"><strong class="text-cinnabar">第一幕：隻手遮天魏忠賢</strong><br>以不同資料／故事交代魏忠賢權力。</div>
+          <div class="bg-white p-2.5 rounded-lg border border-paperDark"><strong class="text-cinnabar">第二幕：……</strong></div>
+          <div class="bg-white p-2.5 rounded-lg border border-paperDark"><strong class="text-cinnabar">第三幕：……</strong></div>
+          <div class="bg-white p-2.5 rounded-lg border border-paperDark"><strong class="text-cinnabar">第四幕：崇禎怒錯殺魏忠賢</strong><br>魏忠賢與崇禎皇帝恩怨。</div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-bold text-ink mb-1">短片題目／片段名稱：</label>
+          <input type="text" data-save="draft_title" placeholder="輸入你們的短片名稱..." class="w-full border border-gray-300 rounded-xl px-4 py-2 text-sm">
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-paperDark">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-ink text-paper"><tr><th class="px-4 py-2.5 w-24">幕數</th><th class="px-4 py-2.5 w-1/3">子題目</th><th class="px-4 py-2.5">簡單內容</th></tr></thead>
+            <tbody class="divide-y divide-paperDark bg-white">
+              <tr><td class="px-4 py-2 font-bold text-cinnabar bg-paper">第一幕</td><td class="p-2"><input type="text" data-save="act1_sub" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td><td class="p-2"><textarea rows="2" data-save="act1_brief" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></textarea></td></tr>
+              <tr><td class="px-4 py-2 font-bold text-cinnabar bg-paper">第二幕</td><td class="p-2"><input type="text" data-save="act2_sub" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td><td class="p-2"><textarea rows="2" data-save="act2_brief" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></textarea></td></tr>
+              <tr><td class="px-4 py-2 font-bold text-cinnabar bg-paper">第三幕</td><td class="p-2"><input type="text" data-save="act3_sub" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td><td class="p-2"><textarea rows="2" data-save="act3_brief" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></textarea></td></tr>
+              <tr><td class="px-4 py-2 font-bold text-cinnabar bg-paper">第四幕</td><td class="p-2"><input type="text" data-save="act4_sub" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></td><td class="p-2"><textarea rows="2" data-save="act4_brief" class="w-full border border-gray-300 rounded-lg px-3 py-1.5"></textarea></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 步驟 6：第六部份 ==================== -->
+    <section id="step-6" class="step-section hidden paper-card rounded-2xl p-5 sm:p-8">
+      <div class="border-b border-paperDark pb-4 mb-6">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 6 / 7 · 第六部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">分鏡圖設計、分工及文字資料整理</h2>
+        <p class="text-sm text-muted mt-1">設計與科技科繳交日期：<strong>18/2/2027</strong>。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+        <div class="space-y-4">
+          <div class="bg-paper rounded-xl p-4 border border-paperDark">
+            <label class="block text-sm font-bold text-ink mb-1.5">使用軟件（2 分）</label>
+            <input type="text" data-save="prod_software" placeholder="例：CapCut、iMovie、Premiere Pro..." class="w-full border border-gray-300 bg-white rounded-lg px-3 py-2 text-sm">
+          </div>
+          <div class="bg-paper rounded-xl p-4 border border-paperDark">
+            <h3 class="text-sm font-bold text-ink mb-2">角色 / 旁白資料（4 分）</h3>
+            <div class="space-y-2 text-xs">
+              <div class="grid grid-cols-3 gap-2"><input type="text" data-save="role1_c" placeholder="角色1名稱" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role1_n" placeholder="同學姓名" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role1_no" placeholder="班號" class="border rounded px-2 py-1 bg-white"></div>
+              <div class="grid grid-cols-3 gap-2"><input type="text" data-save="role2_c" placeholder="角色2名稱" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role2_n" placeholder="同學姓名" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role2_no" placeholder="班號" class="border rounded px-2 py-1 bg-white"></div>
+              <div class="grid grid-cols-3 gap-2"><input type="text" data-save="role3_c" placeholder="角色3名稱" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role3_n" placeholder="同學姓名" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role3_no" placeholder="班號" class="border rounded px-2 py-1 bg-white"></div>
+              <div class="grid grid-cols-3 gap-2"><input type="text" data-save="role4_c" placeholder="角色4名稱" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role4_n" placeholder="同學姓名" class="border rounded px-2 py-1 bg-white"><input type="text" data-save="role4_no" placeholder="班號" class="border rounded px-2 py-1 bg-white"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-paper rounded-xl p-4 border border-paperDark">
+          <h3 class="text-sm font-bold text-ink mb-2">組員分工表（2 分）</h3>
+          <div class="space-y-2 text-xs">
+            <div class="grid grid-cols-12 gap-2 items-center"><span class="col-span-3 font-semibold">導演：</span><input type="text" data-save="div_dir_n" placeholder="姓名" class="col-span-6 border rounded px-2 py-1 bg-white"><input type="text" data-save="div_dir_no" placeholder="班號" class="col-span-3 border rounded px-2 py-1 bg-white"></div>
+            <div class="grid grid-cols-12 gap-2 items-center"><span class="col-span-3 font-semibold">編劇：</span><input type="text" data-save="div_scr_n" placeholder="姓名" class="col-span-6 border rounded px-2 py-1 bg-white"><input type="text" data-save="div_scr_no" placeholder="班號" class="col-span-3 border rounded px-2 py-1 bg-white"></div>
+            <div class="grid grid-cols-12 gap-2 items-center"><span class="col-span-3 font-semibold">音樂：</span><input type="text" data-save="div_mus_n" placeholder="姓名" class="col-span-6 border rounded px-2 py-1 bg-white"><input type="text" data-save="div_mus_no" placeholder="班號" class="col-span-3 border rounded px-2 py-1 bg-white"></div>
+            <div class="grid grid-cols-12 gap-2 items-center"><span class="col-span-3 font-semibold">剪接：</span><input type="text" data-save="div_edt_n" placeholder="姓名" class="col-span-6 border rounded px-2 py-1 bg-white"><input type="text" data-save="div_edt_no" placeholder="班號" class="col-span-3 border rounded px-2 py-1 bg-white"></div>
+            <div class="grid grid-cols-12 gap-2 items-center"><span class="col-span-3 font-semibold">拍攝：</span><input type="text" data-save="div_cam_n" placeholder="姓名" class="col-span-6 border rounded px-2 py-1 bg-white"><input type="text" data-save="div_cam_no" placeholder="班號" class="col-span-3 border rounded px-2 py-1 bg-white"></div>
+            <div class="grid grid-cols-12 gap-2 items-center"><span class="col-span-3 font-semibold">文書：</span><input type="text" data-save="div_doc_n" placeholder="姓名" class="col-span-6 border rounded px-2 py-1 bg-white"><input type="text" data-save="div_doc_no" placeholder="班號" class="col-span-3 border rounded px-2 py-1 bg-white"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四幕分鏡圖 Tab -->
+      <div class="no-print flex flex-wrap gap-2 mb-4">
+        <button type="button" onclick="showAct(1)" id="act-btn-1" class="px-4 py-2 rounded-xl text-sm font-bold border border-cinnabar bg-cinnabar text-white">第一幕</button>
+        <button type="button" onclick="showAct(2)" id="act-btn-2" class="px-4 py-2 rounded-xl text-sm font-bold border border-paperDark bg-white text-ink">第二幕</button>
+        <button type="button" onclick="showAct(3)" id="act-btn-3" class="px-4 py-2 rounded-xl text-sm font-bold border border-paperDark bg-white text-ink">第三幕</button>
+        <button type="button" onclick="showAct(4)" id="act-btn-4" class="px-4 py-2 rounded-xl text-sm font-bold border border-paperDark bg-white text-ink">第四幕</button>
+      </div>
+
+      <div id="actsWrapper" class="space-y-6">
+        <!-- 四幕 HTML 直接生成於頁面，避免模板字串嵌套 -->
+        <div id="act-panel-1" class="act-panel bg-paper rounded-2xl border border-paperDark p-4 space-y-4">
+          <h4 class="serif-title font-bold text-cinnabar text-lg">第一幕（剪接 8 分 · 分鏡圖 10 分）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input type="text" data-save="a1_eff" placeholder="使用的特殊效果" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a1_prop" placeholder="使用的道具" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a1_mus" placeholder="使用的配樂" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a1_loc" placeholder="地點 / 拍攝媒介" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a1_char" placeholder="角色 / 旁白" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2">
+            <textarea rows="2" data-save="a1_act" placeholder="動作 / 解釋" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2"></textarea>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-bold text-ink">此幕的歷史內容（目標不少於 100 字）</span><span id="wc-1" class="text-cinnabar font-semibold">0 字</span></div>
+            <textarea rows="4" data-save="a1_content" oninput="updateWC(1, this.value)" class="w-full border rounded-lg px-3 py-2 text-sm bg-white"></textarea>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-paperDark">
+            <div class="no-print flex flex-wrap justify-between items-center gap-2 mb-2 text-xs">
+              <span class="font-bold text-ink">分鏡圖畫布</span>
+              <div class="flex gap-2 items-center">
+                <input type="color" id="col-1" value="#1e3a34" class="w-6 h-6 cursor-pointer">
+                <button type="button" onclick="setEraser(1)" id="er-1" class="px-2 py-1 border rounded">橡皮擦</button>
+                <button type="button" onclick="clearBoard(1)" class="px-2 py-1 border border-cinnabar/40 text-cinnabar rounded">清除</button>
+                <label class="px-2 py-1 bg-gold/20 rounded cursor-pointer">上傳圖片<input type="file" accept="image/*" class="hidden" onchange="loadImg(1, this)"></label>
+              </div>
+            </div>
+            <div class="canvas-wrapper rounded-lg border-2 border-dashed border-ink/25 overflow-hidden"><canvas id="cv-1" width="720" height="300" class="w-full h-auto block cursor-crosshair"></canvas></div>
+          </div>
+        </div>
+
+        <div id="act-panel-2" class="act-panel hidden bg-paper rounded-2xl border border-paperDark p-4 space-y-4">
+          <h4 class="serif-title font-bold text-cinnabar text-lg">第二幕（剪接 8 分 · 分鏡圖 10 分）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input type="text" data-save="a2_eff" placeholder="使用的特殊效果" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a2_prop" placeholder="使用的道具" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a2_mus" placeholder="使用的配樂" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a2_loc" placeholder="地點 / 拍攝媒介" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a2_char" placeholder="角色 / 旁白" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2">
+            <textarea rows="2" data-save="a2_act" placeholder="動作 / 解釋" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2"></textarea>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-bold text-ink">此幕的歷史內容（目標不少於 100 字）</span><span id="wc-2" class="text-cinnabar font-semibold">0 字</span></div>
+            <textarea rows="4" data-save="a2_content" oninput="updateWC(2, this.value)" class="w-full border rounded-lg px-3 py-2 text-sm bg-white"></textarea>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-paperDark">
+            <div class="no-print flex flex-wrap justify-between items-center gap-2 mb-2 text-xs">
+              <span class="font-bold text-ink">分鏡圖畫布</span>
+              <div class="flex gap-2 items-center">
+                <input type="color" id="col-2" value="#1e3a34" class="w-6 h-6 cursor-pointer">
+                <button type="button" onclick="setEraser(2)" id="er-2" class="px-2 py-1 border rounded">橡皮擦</button>
+                <button type="button" onclick="clearBoard(2)" class="px-2 py-1 border border-cinnabar/40 text-cinnabar rounded">清除</button>
+                <label class="px-2 py-1 bg-gold/20 rounded cursor-pointer">上傳圖片<input type="file" accept="image/*" class="hidden" onchange="loadImg(2, this)"></label>
+              </div>
+            </div>
+            <div class="canvas-wrapper rounded-lg border-2 border-dashed border-ink/25 overflow-hidden"><canvas id="cv-2" width="720" height="300" class="w-full h-auto block cursor-crosshair"></canvas></div>
+          </div>
+        </div>
+
+        <div id="act-panel-3" class="act-panel hidden bg-paper rounded-2xl border border-paperDark p-4 space-y-4">
+          <h4 class="serif-title font-bold text-cinnabar text-lg">第三幕（剪接 8 分 · 分鏡圖 10 分）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input type="text" data-save="a3_eff" placeholder="使用的特殊效果" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a3_prop" placeholder="使用的道具" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a3_mus" placeholder="使用的配樂" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a3_loc" placeholder="地點 / 拍攝媒介" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a3_char" placeholder="角色 / 旁白" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2">
+            <textarea rows="2" data-save="a3_act" placeholder="動作 / 解釋" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2"></textarea>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-bold text-ink">此幕的歷史內容（目標不少於 100 字）</span><span id="wc-3" class="text-cinnabar font-semibold">0 字</span></div>
+            <textarea rows="4" data-save="a3_content" oninput="updateWC(3, this.value)" class="w-full border rounded-lg px-3 py-2 text-sm bg-white"></textarea>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-paperDark">
+            <div class="no-print flex flex-wrap justify-between items-center gap-2 mb-2 text-xs">
+              <span class="font-bold text-ink">分鏡圖畫布</span>
+              <div class="flex gap-2 items-center">
+                <input type="color" id="col-3" value="#1e3a34" class="w-6 h-6 cursor-pointer">
+                <button type="button" onclick="setEraser(3)" id="er-3" class="px-2 py-1 border rounded">橡皮擦</button>
+                <button type="button" onclick="clearBoard(3)" class="px-2 py-1 border border-cinnabar/40 text-cinnabar rounded">清除</button>
+                <label class="px-2 py-1 bg-gold/20 rounded cursor-pointer">上傳圖片<input type="file" accept="image/*" class="hidden" onchange="loadImg(3, this)"></label>
+              </div>
+            </div>
+            <div class="canvas-wrapper rounded-lg border-2 border-dashed border-ink/25 overflow-hidden"><canvas id="cv-3" width="720" height="300" class="w-full h-auto block cursor-crosshair"></canvas></div>
+          </div>
+        </div>
+
+        <div id="act-panel-4" class="act-panel hidden bg-paper rounded-2xl border border-paperDark p-4 space-y-4">
+          <h4 class="serif-title font-bold text-cinnabar text-lg">第四幕（剪接 8 分 · 分鏡圖 10 分）</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input type="text" data-save="a4_eff" placeholder="使用的特殊效果" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a4_prop" placeholder="使用的道具" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a4_mus" placeholder="使用的配樂" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a4_loc" placeholder="地點 / 拍攝媒介" class="border rounded-lg px-3 py-1.5 bg-white">
+            <input type="text" data-save="a4_char" placeholder="角色 / 旁白" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2">
+            <textarea rows="2" data-save="a4_act" placeholder="動作 / 解釋" class="border rounded-lg px-3 py-1.5 bg-white sm:col-span-2"></textarea>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1"><span class="font-bold text-ink">此幕的歷史內容（目標不少於 100 字）</span><span id="wc-4" class="text-cinnabar font-semibold">0 字</span></div>
+            <textarea rows="4" data-save="a4_content" oninput="updateWC(4, this.value)" class="w-full border rounded-lg px-3 py-2 text-sm bg-white"></textarea>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-paperDark">
+            <div class="no-print flex flex-wrap justify-between items-center gap-2 mb-2 text-xs">
+              <span class="font-bold text-ink">分鏡圖畫布</span>
+              <div class="flex gap-2 items-center">
+                <input type="color" id="col-4" value="#1e3a34" class="w-6 h-6 cursor-pointer">
+                <button type="button" onclick="setEraser(4)" id="er-4" class="px-2 py-1 border rounded">橡皮擦</button>
+                <button type="button" onclick="clearBoard(4)" class="px-2 py-1 border border-cinnabar/40 text-cinnabar rounded">清除</button>
+                <label class="px-2 py-1 bg-gold/20 rounded cursor-pointer">上傳圖片<input type="file" accept="image/*" class="hidden" onchange="loadImg(4, this)"></label>
+              </div>
+            </div>
+            <div class="canvas-wrapper rounded-lg border-2 border-dashed border-ink/25 overflow-hidden"><canvas id="cv-4" width="720" height="300" class="w-full h-auto block cursor-crosshair"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 步驟 7：第七部份 & 評分表 ==================== -->
+    <section id="step-7" class="step-section hidden paper-card rounded-2xl p-5 sm:p-8 space-y-6">
+      <div class="border-b border-paperDark pb-4">
+        <span class="inline-block text-xs font-bold text-cinnabar bg-cinnabar/10 px-2.5 py-1 rounded-full mb-2">步驟 7 / 7 · 第七部份</span>
+        <h2 class="serif-title text-2xl font-bold text-ink">參考書目、AI 使用聲明與評分參考表</h2>
+      </div>
+
+      <div class="bg-paper rounded-xl p-4 border border-paperDark text-xs space-y-1.5">
+        <div class="font-bold text-ink text-sm mb-1">《新史學》中文參考書目格式</div>
+        <p><strong>專書：</strong>作者，《書名》，出版地：出版社名稱，出版年份，頁碼。例：杜維運，《清代史學與史家》，臺北：東大圖書公司，1984，頁12。</p>
+        <p><strong>論文集：</strong>作者，〈篇名〉，《期刊名稱》，卷：期（出版地，年），頁碼。例：黃一農，〈中國科技史研究的新挑戰〉，《新史學》，14：4（臺北，2003），頁157–176。</p>
+        <p><strong>網絡參考文獻：</strong>作者，〈篇名〉，網址，擷取日期：日期。</p>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-ink mb-1.5">參考資料填寫：</label>
+        <textarea rows="5" data-save="references_text" placeholder="請逐行按格式填寫參考書目或網址..." class="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-sm"></textarea>
+      </div>
+
+      <!-- AI 使用聲明 -->
+      <div class="bg-paper rounded-2xl p-5 border-2 border-ink/20 space-y-3 text-sm">
+        <h3 class="serif-title font-bold text-ink text-lg">人工智能（AI）使用聲明</h3>
+        <div>
+          <label class="block font-semibold mb-1">1. 使用工具名稱：</label>
+          <input type="text" data-save="decl_tool" placeholder="例如：Gemini / ChatGPT 4o / 免使用 AI" class="w-full border rounded-lg px-3 py-1.5 bg-white">
+        </div>
+        <div>
+          <div class="font-semibold mb-1.5">2. 具體應用環節：</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 bg-white p-2 rounded border"><input type="checkbox" data-save="decl_c1" class="accent-ink"> 大綱架構梳理</label>
+            <label class="flex items-center gap-2 bg-white p-2 rounded border"><input type="checkbox" data-save="decl_c2" class="accent-ink"> 搜尋特定名詞定義或資料搜集</label>
+            <label class="flex items-center gap-2 bg-white p-2 rounded border"><input type="checkbox" data-save="decl_c3" class="accent-ink"> 文字語句潤飾與錯別字校對</label>
+            <label class="flex items-center gap-2 bg-white p-2 rounded border"><input type="checkbox" data-save="decl_c4" class="accent-ink"> 設計建議</label>
+          </div>
+          <input type="text" data-save="decl_other" placeholder="其他（請註明）" class="w-full border rounded-lg px-3 py-1.5 bg-white mt-2 text-xs">
+        </div>
+        <div class="bg-white rounded-xl p-3 border border-paperDark text-xs space-y-2">
+          <p><strong>3. 誠信承諾：</strong>本組鄭重聲明，所有核心觀點、數據驗證、內容論述均由全體組員親自研討及撰寫，絕非由 AI 直接生成。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" data-save="decl_names" placeholder="全體組員姓名" class="border rounded px-2.5 py-1.5">
+            <input type="date" data-save="decl_date" class="border rounded px-2.5 py-1.5">
+          </div>
+        </div>
+      </div>
+
+      <!-- 評分參考表 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="bg-paper rounded-xl p-4 border border-paperDark">
+          <h4 class="serif-title font-bold text-ink mb-2">中國歷史科評分（8/1/2027 繳交）</h4>
+          <ul class="space-y-1">
+            <li class="flex justify-between"><span>A. 訂立子題目</span><strong>20%</strong></li>
+            <li class="flex justify-between"><span>B. 文字報告內容</span><strong>30%</strong></li>
+            <li class="flex justify-between"><span>C. 分鏡圖文字資料</span><strong>30%</strong></li>
+            <li class="flex justify-between"><span>D. 參考資料</span><strong>20%</strong></li>
+          </ul>
+        </div>
+        <div class="bg-paper rounded-xl p-4 border border-paperDark">
+          <h4 class="serif-title font-bold text-ink mb-2">設計與科技科評分（25/5/2027 繳交）</h4>
+          <ul class="space-y-1">
+            <li class="flex justify-between"><span>分鏡圖設計與分工</span><strong>80 分</strong></li>
+            <li class="flex justify-between"><span>影片剪接技巧</span><strong>20 分</strong></li>
+            <li class="flex justify-between"><span>表達方法</span><strong>30 分</strong></li>
+            <li class="flex justify-between"><span>設計與組織協作</span><strong>30 分</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="no-print flex justify-end pt-2">
+        <button type="button" onclick="printWorkbook()" class="bg-ink hover:bg-inkLight text-paper font-bold px-6 py-3 rounded-xl shadow transition">
+          一鍵列印／匯出 PDF
+        </button>
+      </div>
+    </section>
+
+    <!-- 底部上一步／下一步按鈕 -->
+    <div class="no-print flex justify-between pt-2 pb-8">
+      <button type="button" id="prevBtn" onclick="goToStep(currentStep - 1)" class="px-5 py-2.5 rounded-xl border border-ink/30 bg-white text-ink font-medium text-sm disabled:opacity-40">← 上一步</button>
+      <button type="button" id="nextBtn" onclick="goToStep(currentStep + 1)" class="px-5 py-2.5 rounded-xl bg-ink text-paper font-semibold text-sm shadow disabled:opacity-40">下一步 →</button>
+    </div>
+
+  </main>
+
+  <script>
+    var STORAGE_KEY = 's3_history_wb_v2';
+    var currentStep = 1;
+    var boardState = {};
+
+    function safeGetStorage() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function safeSetStorage(obj) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+      } catch (e) {
+        // 忽略受限環境的 storage 錯誤
+      }
+    }
+
+    var savedData = safeGetStorage();
+
+    function saveField(key, val) {
+      savedData[key] = val;
+      safeSetStorage(savedData);
+    }
+
+    function goToStep(step) {
+      if (step < 1 || step > 7) return;
+      currentStep = step;
+      for (var i = 1; i <= 7; i++) {
+        var sec = document.getElementById('step-' + i);
+        if (sec) sec.classList.toggle('hidden', i !== step);
+        var btn = document.querySelector('[data-step-btn="' + i + '"]');
+        if (btn) {
+          btn.className = (i === step)
+            ? 'step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-gold text-ink'
+            : 'step-nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition text-paper/80 hover:bg-white/10';
+        }
+      }
+      var bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = ((step / 7) * 100) + '%';
+      document.getElementById('prevBtn').disabled = (step === 1);
+      document.getElementById('nextBtn').disabled = (step === 7);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectTopic(topicId) {
+      saveField('selectedTopic', topicId);
+      showTopicPanel(topicId);
+    }
+
+    function showTopicPanel(topicId) {
+      var list = ['topic1', 'topic2', 'topic3'];
+      for (var i = 0; i < list.length; i++) {
+        var id = list[i];
+        var panel = document.getElementById('panel-' + id);
+        var tab = document.getElementById('tab-' + id);
+        var active = (id === topicId);
+        if (panel) panel.classList.toggle('hidden', !active);
+        if (tab) {
+          tab.className = active
+            ? 'px-4 py-2 rounded-xl text-sm font-bold border-2 border-cinnabar bg-cinnabar text-white transition'
+            : 'px-4 py-2 rounded-xl text-sm font-bold border-2 border-paperDark bg-white text-ink hover:border-gold transition';
+        }
+      }
+    }
+
+    function showAct(num) {
+      for (var i = 1; i <= 4; i++) {
+        var p = document.getElementById('act-panel-' + i);
+        var b = document.getElementById('act-btn-' + i);
+        var active = (i === num);
+        if (p) p.classList.toggle('hidden', !active);
+        if (b) {
+          b.className = active
+            ? 'px-4 py-2 rounded-xl text-sm font-bold border border-cinnabar bg-cinnabar text-white'
+            : 'px-4 py-2 rounded-xl text-sm font-bold border border-paperDark bg-white text-ink';
+        }
+      }
+    }
+
+    function updateWC(num, text) {
+      var len = (text || '').trim().length;
+      var el = document.getElementById('wc-' + num);
+      if (!el) return;
+      el.textContent = len + ' 字' + (len >= 100 ? '（達標 ✓）' : '');
+      el.className = len >= 100 ? 'text-emerald-700 font-semibold' : 'text-cinnabar font-semibold';
+    }
+
+    function initCanvasBoard(num) {
+      var cv = document.getElementById('cv-' + num);
+      if (!cv) return;
+      var ctx = cv.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      boardState[num] = { cv: cv, ctx: ctx, drawing: false, eraser: false };
+
+      if (savedData['cv_img_' + num]) {
+        var img = new Image();
+        img.onload = function () {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+        };
+        img.src = savedData['cv_img_' + num];
+      }
+
+      function getPos(e) {
+        var rect = cv.getBoundingClientRect();
+        var cx = e.touches ? e.touches[0].clientX : e.clientX;
+        var cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (cx - rect.left) * (cv.width / rect.width),
+          y: (cy - rect.top) * (cv.height / rect.height)
+        };
+      }
+
+      function start(e) {
+        e.preventDefault();
+        boardState[num].drawing = true;
+        var p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+
+      function move(e) {
+        if (!boardState[num].drawing) return;
+        e.preventDefault();
+        var p = getPos(e);
+        var col = document.getElementById('col-' + num).value;
+        ctx.globalCompositeOperation = boardState[num].eraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = boardState[num].eraser ? 14 : 3;
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      function end() {
+        if (!boardState[num].drawing) return;
+        boardState[num].drawing = false;
+        ctx.closePath();
+        ctx.globalCompositeOperation = 'source-over';
+        saveField('cv_img_' + num, cv.toDataURL('image/png'));
+      }
+
+      cv.addEventListener('mousedown', start);
+      cv.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      cv.addEventListener('touchstart', start, { passive: false });
+      cv.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    function setEraser(num) {
+      var st = boardState[num];
+      if (!st) return;
+      st.eraser = !st.eraser;
+      var btn = document.getElementById('er-' + num);
+      if (btn) {
+        btn.classList.toggle('bg-ink', st.eraser);
+        btn.classList.toggle('text-white', st.eraser);
+      }
+    }
+
+    function clearBoard(num) {
+      var st = boardState[num];
+      if (!st) return;
+      st.ctx.clearRect(0, 0, st.cv.width, st.cv.height);
+      saveField('cv_img_' + num, '');
+    }
+
+    function loadImg(num, input) {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var img = new Image();
+        img.onload = function () {
+          var st = boardState[num];
+          st.ctx.clearRect(0, 0, st.cv.width, st.cv.height);
+          var scale = Math.min(st.cv.width / img.width, st.cv.height / img.height);
+          var w = img.width * scale;
+          var h = img.height * scale;
+          st.ctx.drawImage(img, (st.cv.width - w) / 2, (st.cv.height - h) / 2, w, h);
+          saveField('cv_img_' + num, st.cv.toDataURL('image/png'));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function printWorkbook() {
+      for (var i = 1; i <= 4; i++) {
+        var p = document.getElementById('act-panel-' + i);
+        if (p) p.classList.remove('hidden');
+      }
+      window.print();
+    }
+
+    function bindInputs() {
+      var els = document.querySelectorAll('[data-save]');
+      for (var i = 0; i < els.length; i++) {
+        (function (el) {
+          var key = el.getAttribute('data-save');
+          if (el.type === 'checkbox') {
+            el.checked = Boolean(savedData[key]);
+            el.addEventListener('change', function () { saveField(key, el.checked); });
+          } else if (el.type === 'radio') {
+            if (savedData[key] === el.value) el.checked = true;
+            el.addEventListener('change', function () { if (el.checked) saveField(key, el.value); });
+          } else {
+            if (savedData[key] !== undefined) el.value = savedData[key];
+            el.addEventListener('input', function () { saveField(key, el.value); });
+          }
+        })(els[i]);
+      }
+
+      if (savedData.selectedTopic) {
+        var r = document.querySelector('input[name="selectedTopic"][value="' + savedData.selectedTopic + '"]');
+        if (r) r.checked = true;
+        showTopicPanel(savedData.selectedTopic);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      bindInputs();
+      for (var i = 1; i <= 4; i++) {
+        initCanvasBoard(i);
+        var ta = document.querySelector('[data-save="a' + i + '_content"]');
+        if (ta) updateWC(i, ta.value);
+      }
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
