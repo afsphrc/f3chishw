@@ -1248,5 +1248,118 @@
     window.addEventListener('afterprint', cleanupAfterPrint);
   })();
 </script>
+  <!-- iPad / Safari 專用：即時同步文字 + A4 完美列印排版 -->
+<style>
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      font-size: 11pt !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* 隱藏不需要列印的按鈕與導覽列 */
+    nav, header button, .no-print, .step-nav, .toolbar,
+    button:not(.print-keep), [type="file"] {
+      display: none !important;
+    }
+
+    /* 展開所有步驟 */
+    .step-section, .tab-content, [data-step] {
+      display: block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      margin-bottom: 18px !important;
+    }
+
+    /* 防止表格跨頁被切斷 */
+    table, tr, .card, .storyboard-box, .scene-block {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* 列印時：顯示完整撐開的文字替身，隱藏原本的輸入框 */
+    textarea,
+    input[type="text"],
+    input[type="date"],
+    select {
+      display: none !important;
+    }
+
+    .auto-print-box {
+      display: block !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      border: 1px solid #888 !important;
+      padding: 6px 8px !important;
+      min-height: 2em !important;
+      height: auto !important;
+      overflow: visible !important;
+      background: #fafafa !important;
+      font-size: 10.5pt !important;
+      line-height: 1.5 !important;
+      border-radius: 4px !important;
+    }
+
+    canvas {
+      max-width: 100% !important;
+      height: auto !important;
+      border: 1px solid #999 !important;
+    }
+  }
+
+  /* 螢幕瀏覽時隱藏替身框 */
+  @media screen {
+    .auto-print-box {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    // 幫每個輸入框建立一個對應的「列印專用純文字框」，並隨時同步內容
+    function initPrintMirrors() {
+      const fields = document.querySelectorAll('textarea, input[type="text"], input[type="date"], select');
+      
+      fields.forEach((field) => {
+        // 避免重複建立
+        if (field.dataset.mirrorInit) return;
+        field.dataset.mirrorInit = "true";
+
+        const box = document.createElement('div');
+        box.className = 'auto-print-box';
+        field.parentNode.insertBefore(box, field.nextSibling);
+
+        function sync() {
+          if (field.tagName === 'SELECT') {
+            box.textContent = field.options[field.selectedIndex]?.text || '';
+          } else {
+            box.textContent = field.value || ' ';
+          }
+        }
+
+        // 頁面載入、打字、改變選項時都即時同步
+        sync();
+        field.addEventListener('input', sync);
+        field.addEventListener('change', sync);
+      });
+    }
+
+    // 網頁載入後立即執行，並每秒自動檢查一次（確保動態切換的題目也有套用）
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPrintMirrors);
+    } else {
+      initPrintMirrors();
+    }
+    setInterval(initPrintMirrors, 1000);
+  })();
+</script>
 </body>
 </html>
